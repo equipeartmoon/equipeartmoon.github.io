@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro de interesse | Artmoon</title>
+<meta name="claude:search" content="Formulário de cadastro de interesse de uma escola de ginástica rítmica, tecido acrobático e funcional infantil. O responsável preenche os dados da criança, as modalidades e os horários preferidos e envia tudo em uma mensagem de WhatsApp. Visual rosa com o logo da escola no topo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#1d0a12);
+ --ink:light-dark(#3a0d1f,#fbe9ef);
+ --soft:light-dark(#86445f,#e3b6c6);
+ --brand:#e1adba;
+ --field:light-dark(#fbeef1,#2c1320);
+ --line:light-dark(#ecc9d3,#5a2a3f);
+ --wine:light-dark(#6e1232,#e1adba);
+ --wine-ink:light-dark(#fff,#3a0d1f);
+ --err:light-dark(#b3123e,#ff8fae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:580px;margin:0 auto;padding:24px 16px 48px}
+.hero{background:var(--brand);border-radius:22px;text-align:center;padding:24px 16px 20px;color:#fff}
+.hero img{width:min(240px,62%);height:auto;display:block;margin:0 auto}
+.hero p{margin:10px 0 0;font-size:15px;letter-spacing:.02em}
+h1{font-size:clamp(24px,5vw,30px);line-height:1.1;margin:32px 0 12px;font-weight:800}
+.intro{color:var(--soft);margin:0 0 8px}
+fieldset{border:0;padding:0;margin:28px 0 0}
+legend{font-weight:800;font-size:17px;padding:0;margin-bottom:4px}
+label.f{display:block;font-weight:700;margin:18px 0 8px}
+.hint{color:var(--soft);font-size:15px;margin:-2px 0 10px}
+input[type=text],input[type=date],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.chip input:focus-visible+span,#send:focus-visible,button:focus-visible,.ok input:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--field);border-radius:999px;cursor:pointer;user-select:none}
+.chip input:checked+span{background:var(--wine);border-color:var(--wine);color:var(--wine-ink);font-weight:700}
+.ok{display:flex;gap:12px;align-items:flex-start;margin:32px 0 0;color:var(--soft);cursor:pointer}
+.ok input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--wine)}
+.bad input[type=text],.bad input[type=date],.bad select{border-color:var(--err)}
+.bad .chip span{border-color:var(--err)}
+.bad.ok{color:var(--err)}
+.msg{color:var(--err);font-size:14px;margin:6px 0 0;display:none}
+.bad .msg{display:block}
+#send{display:flex;align-items:center;justify-content:center;min-height:54px;margin:32px 0 0;background:var(--wine);color:var(--wine-ink);font-weight:800;font-size:17px;border-radius:12px;text-decoration:none;text-align:center;padding:12px 16px}
+.note{text-align:center;color:var(--soft);font-size:14px;margin:12px 0 0}
+#alt{display:none;margin-top:20px;text-align:center;font-size:14px;color:var(--soft)}
+#alt.on{display:block}
+#alt button{font:inherit;font-weight:700;color:var(--wine);background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+ <img src="logo.jpg" alt="Artmoon" width="700" height="770">
+ <p>Movimento que transforma.</p>
+</div>
+
+<h1>Cadastro de interesse</h1>
+<p class="intro">Que bom ter você por aqui! Ainda estamos organizando tudo com muito cuidado: turmas, horários, valores e formas de pagamento. Queremos passar a você apenas informações corretas, então pedimos um pouquinho de calma. Enquanto isso, deixe seu interesse registrado, sem compromisso, e você será a primeira família a saber de tudo.</p>
+
+<form id="form" novalidate>
+<fieldset>
+ <legend>Sobre o responsável</legend>
+ <div data-req="resp"><label class="f" for="resp">Nome completo do responsável</label><input type="text" id="resp" autocomplete="name"><p class="msg">Preencha o nome do responsável.</p></div>
+ <div data-req="local"><label class="f" for="local">Bairro e cidade onde mora</label><input type="text" id="local"><p class="msg">Informe o bairro e a cidade.</p></div>
+</fieldset>
+
+<fieldset>
+ <legend>Sobre a criança</legend>
+ <div data-req="crianca"><label class="f" for="crianca">Nome completo da criança</label><input type="text" id="crianca" autocomplete="off"><p class="msg">Preencha o nome completo da criança (nome e sobrenome).</p></div>
+ <div data-req="nasc"><label class="f" for="nasc">Data de nascimento da criança (ajuda a definir a turma)</label><input type="text" id="nasc" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="off"><p class="msg">Digite a data completa, por exemplo 15/03/2019.</p></div>
+ <div data-req="pratica"><label class="f" for="pratica">Já pratica ou praticou alguma atividade?</label>
+  <select id="pratica">
+   <option value="">Selecione</option>
+   <option>Já pratica ou praticou ginástica rítmica</option>
+   <option>Já pratica ou praticou tecido acrobático</option>
+   <option>Sim, já pratica</option>
+   <option>Não pratica</option>
+  </select><p class="msg">Escolha uma opção.</p></div>
+
+ <div data-req="mod">
+  <label class="f" id="mod-l">Qual modalidade te interessa?</label>
+  <p class="hint">Algumas modalidades ainda estão em estudo. Marque as que você gostaria de ver na Artmoon: isso nos ajuda a decidir.</p>
+  <div class="chips" id="mod" role="group" aria-labelledby="mod-l"></div>
+  <p class="msg">Marque pelo menos uma opção.</p>
+ </div>
+
+ <div data-req="turno">
+  <label class="f" id="turno-l">Quais dias e turnos funcionam melhor?</label>
+  <div class="chips" id="turno" role="group" aria-labelledby="turno-l"></div>
+  <p class="msg">Marque pelo menos uma opção.</p>
+ </div>
+
+ <div><label class="f" for="obs">Quer deixar alguma dúvida ou observação? (opcional)</label><textarea id="obs"></textarea></div>
+</fieldset>
+
+<label class="ok" data-req="aut"><input type="checkbox" id="aut"><span>Autorizo a Artmoon a entrar em contato por WhatsApp e a usar os dados informados apenas para atendimento e informações sobre a escola.</span></label>
+
+<a id="send" href="#" target="_blank" rel="noopener">Registrar meu interesse pelo WhatsApp</a>
+<p class="note">Ao tocar, preparamos sua mensagem. Depois falta só um toque seu em “enviar” no WhatsApp.</p>
+<div id="alt">Se o WhatsApp não abriu, copie a mensagem e envie para <strong id="num"></strong>.<br><button type="button" id="copy">Copiar mensagem</button></div>
+<p class="note">Os dados vão apenas para a equipe da Artmoon, pela sua própria mensagem de WhatsApp. Nenhuma foto de criança é solicitada.</p>
+</form>
+</main>
+
+<script>
+{
+const WHATS = '5551993437600'; // número da Artmoon com DDI e DDD, só dígitos. Ex.: 5551999999999
+const MODS = ['Ginástica Rítmica','Tecido Acrobático','Funcional Kids','Outras modalidades','Ainda não sei'];
+const TURNOS = ['Manhã','Tarde','Final da tarde','Noite','Sábado'];
+const $ = id => document.getElementById(id);
+const chips = (box, list) => $(box).innerHTML = list.map((t, i) =>
+  `<label class="chip"><input type="checkbox" id="${box}-${i}" value="${t}"><span>${t}</span></label>`).join('');
+chips('mod', MODS); chips('turno', TURNOS);
+
+const marked = box => [...$(box).querySelectorAll('input:checked')].map(e => e.value);
+function dataOk(v) {
+  const m = v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) return false;
+  const [d, mes, a] = [+m[1], +m[2], +m[3]], dt = new Date(a, mes - 1, d), hoje = new Date();
+  return dt.getDate() === d && dt.getMonth() === mes - 1 && a > hoje.getFullYear() - 40 && dt <= hoje;
+}
+$('nasc').addEventListener('input', e => {
+  const n = e.target.value.replace(/\D/g, '').slice(0, 8);
+  e.target.value = [n.slice(0, 2), n.slice(2, 4), n.slice(4)].filter(Boolean).join('/');
+});
+const celular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+const fone = WHATS.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3');
+
+function texto() {
+  const linhas = [
+    'Olá, Artmoon! Quero registrar meu interesse.', '',
+    `*Responsável:* ${$('resp').value.trim()}`,
+    `*Bairro e cidade:* ${$('local').value.trim()}`,
+    `*Criança:* ${$('crianca').value.trim()}`,
+    `*Nascimento:* ${$('nasc').value}`,
+    `*Já pratica ou praticou atividade:* ${$('pratica').value}`,
+    `*Modalidades de interesse:* ${marked('mod').join(', ')}`,
+    `*Dias e turnos:* ${marked('turno').join(', ')}`
+  ];
+  const obs = $('obs').value.trim();
+  if (obs) linhas.push(`*Observação:* ${obs}`);
+  linhas.push('', 'Autorizo o contato por WhatsApp.');
+  return linhas.join('\n');
+}
+
+const checks = {
+  resp: () => $('resp').value.trim(), local: () => $('local').value.trim(),
+  crianca: () => $('crianca').value.trim().split(/\s+/).filter(p => p.length > 1).length >= 2, nasc: () => dataOk($('nasc').value),
+  pratica: () => $('pratica').value,
+  mod: () => marked('mod').length, turno: () => marked('turno').length,
+  aut: () => $('aut').checked
+};
+const blocos = () => document.querySelectorAll('[data-req]');
+let tentou = false;
+function validar() {
+  let primeiro = null;
+  blocos().forEach(b => {
+    const ok = !!checks[b.dataset.req]();
+    b.classList.toggle('bad', tentou && !ok);
+    if (!ok && !primeiro) primeiro = b;
+  });
+  return primeiro;
+}
+function atualizar() {
+  // abre direto na conversa: no celular vai para o app, no computador para o WhatsApp Web (sem a página "Continuar para o chat")
+  const q = `phone=${WHATS}&text=${encodeURIComponent(texto())}`;
+  $('send').href = celular ? `https://api.whatsapp.com/send/?${q}&type=phone_number&app_absent=0` : `https://web.whatsapp.com/send?${q}`;
+  if (tentou) validar();
+}
+
+$('num').textContent = fone || WHATS;
+$('form').addEventListener('input', atualizar);
+$('form').addEventListener('change', atualizar);
+$('form').addEventListener('submit', e => e.preventDefault());
+$('send').addEventListener('click', e => {
+  tentou = true;
+  atualizar();
+  const falta = validar();
+  if (falta) {
+    e.preventDefault();
+    falta.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    falta.querySelector('input,select,textarea')?.focus({preventScroll: true});
+    return;
+  }
+  $('alt').classList.add('on');
+  // Fora do claude.ai (site próprio), o celular abre o app direto, sem página intermediária.
+  // Dentro do claude.ai links de app são bloqueados, então fica o link https acima.
+  if (celular && !/claudeusercontent\.com$|claude\.ai$/.test(location.hostname)) {
+    e.preventDefault();
+    const q = `phone=${WHATS}&text=${encodeURIComponent(texto())}`, web = `https://api.whatsapp.com/send/?${q}&type=phone_number&app_absent=0`;
+    location.href = /Android/i.test(navigator.userAgent)
+      ? `intent://send/?${q}#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=${encodeURIComponent(web)};end`
+      : `whatsapp://send?${q}`;
+    setTimeout(() => { if (!document.hidden) location.href = web; }, 2000);
+  }
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(texto()); $('copy').textContent = 'Mensagem copiada'; }
+  catch { $('copy').textContent = 'Não foi possível copiar'; }
+});
+atualizar();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
